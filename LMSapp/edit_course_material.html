@@ -1,0 +1,139 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+{% block title %}Edit Course Material{% endblock %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'LMSapp/edit_course_material.css' %}">
+
+<section class="edit-material-page">
+    <div class="edit-header">
+        <div class="edit-header-icon">✏️</div>
+        <div>
+            <h1>Edit Course Material</h1>
+            <p>Update your course notes and video lessons.</p>
+        </div>
+    </div>
+    <div class="edit-material-container">
+
+        <div class="edit-info-panel">
+            <h2>Manage Learning Resources</h2>
+            <p>
+                Keep your learning materials updated.
+                Students will be able to access the latest resources.
+            </p>
+
+            <div class="edit-info-item">
+                <span>📄</span>
+                <div>
+                    <h3>PDF Documents</h3>
+                    <p>Update your existing PDF notes or upload a new document.</p>
+                </div>
+            </div>
+
+            <div class="edit-info-item">
+                <span>🎥</span>
+                <div>
+                    <h3>Video Lessons</h3>
+                    <p>Preview your current video and replace it when needed.</p>
+                </div>
+            </div>
+
+            <div class="edit-info-item">
+                <span>🔗</span>
+                <div>
+                    <h3>Video URL</h3>
+                    <p>Update an external video link whenever required.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="edit-form-panel">
+
+            <h2>Material Details</h2>
+            <p class="edit-subtitle">Make the required changes below.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="edit-form-group">
+                    <label>Material Title</label>
+                    <input type="text"
+                           name="title"
+                           value="{{ material.title }}"
+                           placeholder="Enter material title"
+                           required>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Description</label>
+                    <textarea name="description"
+                              rows="4"
+                              placeholder="Enter material description"
+                              required>{{ material.description }}</textarea>
+                </div>
+
+                <div class="current-file-card">
+                    <h3>📄 Current PDF</h3>
+
+                    {% if material.pdf_file %}
+                        <p class="file-name">{{ material.pdf_file.name }}</p>
+                        <a href="{{ material.pdf_file.url }}"
+                           target="_blank"
+                           class="view-file-link">
+                            View Current PDF ↗
+                        </a>
+                    {% else %}
+                        <p class="no-file">No PDF uploaded</p>
+                    {% endif %}
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Upload New PDF <span>(Optional)</span></label>
+                    <div class="edit-file-input">
+                        <input type="file" name="pdf_file" accept=".pdf">
+                    </div>
+                    <small>Choose a new PDF only if you want to replace the current one.</small>
+                </div>
+
+                <div class="current-file-card">
+                    <h3>🎬 Current MP4 Video</h3>
+
+                    {% if material.video_file %}
+                        <p class="file-name">{{ material.video_file.name }}</p>
+
+                        <video controls class="current-video">
+                            <source src="{{ material.video_file.url }}" type="video/mp4">
+                            Your browser does not support video playback.
+                        </video>
+                    {% else %}
+                        <p class="no-file">No video uploaded</p>
+                    {% endif %}
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Upload New MP4 Video <span>(Optional)</span></label>
+                    <div class="edit-file-input">
+                        <input type="file"
+                               name="video_file"
+                               accept="video/mp4">
+                    </div>
+                    <small>Choose a new MP4 video to replace the current video.</small>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Video URL <span>(Optional)</span></label>
+                    <input type="url"
+                           name="video_url"
+                           value="{{ material.video_url|default:'' }}"
+                           placeholder="https://example.com/video">
+                </div>
+
+                <button type="submit" class="update-material-btn">
+                    <span>✓</span> Update Material
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

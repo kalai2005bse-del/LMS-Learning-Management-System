@@ -1,0 +1,66 @@
+{% extends 'LMSapp/base.html' %}
+
+{% block title %}My Internship Certificates{% endblock %}
+{% block content %}
+
+<div class="certificate-container">
+
+    <h2>My Internship Certificates</h2>
+    <p class="certificate-subtitle">
+        View your approved internship completion certificates.
+    </p>
+
+    {% if certificates %}
+        <div class="certificate-grid">
+            {% for certificate in certificates %}
+                <div class="certificate-card">
+                    <div class="certificate-icon">🎓</div>
+
+                    <h3>{{ certificate.completion_request.submission.project.batch.internship.title }}</h3>
+                    <p>
+                        <strong>Student:</strong>
+                        {% if certificate.completion_request.submission.student.get_full_name %}
+                            {{ certificate.completion_request.submission.student.get_full_name }}
+                        {% else %}
+                            {{ certificate.completion_request.submission.student.username }}
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Project:</strong>
+                        {{ certificate.completion_request.submission.project.title }}
+                    </p>
+
+                    <p>
+                        <strong>Certificate Number:</strong>
+                        {{ certificate.certificate_number }}
+                    </p>
+
+                    <p>
+                        <strong>Issued Date:</strong>
+                        {{ certificate.issued_at|date:"d M Y" }}
+                    </p>
+
+                    <a href="{% url 'view_internship_certificate' certificate.id %}"
+                       class="view-certificate-btn">
+                        View Certificate
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="no-certificate">
+            <h3>No Internship Certificates Available</h3>
+            <p>
+                Your certificate will appear here after Admin approval
+                and certificate generation.
+            </p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

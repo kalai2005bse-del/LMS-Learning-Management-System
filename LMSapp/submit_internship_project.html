@@ -1,0 +1,106 @@
+{% extends 'LMSapp/base.html' %}
+
+{% block title %}Submit Internship Project{% endblock %}
+
+{% block content %}
+
+<div class="project-submit-container">
+    <div class="project-submit-header">
+        <h2>Submit Your Internship Project</h2>
+        <p>Complete your project and submit your work to your trainer.</p>
+    </div>
+
+    <div class="project-details-card">
+
+        <h3>{{ project.title }}</h3>
+
+        <p>
+            <strong>Internship:</strong>
+            {{ project.batch.internship.title }}
+        </p>
+
+        <p>
+            <strong>Batch:</strong>
+            Week {{ project.batch.batch_number }}
+        </p>
+
+        <p>
+            <strong>Due Date:</strong>
+            {{ project.due_date }}
+        </p>
+
+        <div class="project-description">
+            <h4>Project Description</h4>
+            <p>{{ project.description }}</p>
+        </div>
+
+        {% if project.requirements %}
+        <div class="project-requirements">
+            <h4>Project Requirements</h4>
+            <p>{{ project.requirements }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="project-submission-card">
+
+        <h3>Upload Your Project</h3>
+
+        {% if submission %}
+            <p>
+                <strong>Current Status:</strong>
+                {{ submission.get_status_display }}
+            </p>
+        {% endif %}
+
+        {% if not submission or submission.status == 'SUBMITTED' %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label>Upload Project ZIP File</label>
+            <input
+                type="file"
+                name="project_file"
+                accept=".zip"
+            >
+
+            <label>GitHub Repository URL</label>
+            <input
+                type="url"
+                name="github_url"
+                placeholder="https://github.com/username/project"
+                value="{{ submission.github_url|default:'' }}"
+            >
+
+            <p class="project-upload-note">
+                You can submit a ZIP file, GitHub URL, or both.
+                ZIP file maximum size: 20 MB.
+            </p>
+
+            <button type="submit">
+                Submit Project
+            </button>
+
+        </form>
+
+        {% else %}
+
+            <p>Your project has already been reviewed.</p>
+
+            {% if submission.marks != None %}
+                <p><strong>Marks:</strong> {{ submission.marks }}</p>
+            {% endif %}
+
+            {% if submission.feedback %}
+                <p><strong>Staff Feedback:</strong> {{ submission.feedback }}</p>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

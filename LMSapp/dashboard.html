@@ -1,0 +1,164 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- Welcome Section -->
+    <div class="dashboard-welcome">
+        <div>
+            <span class="welcome-label">STUDENT PORTAL</span>
+            <h1>Welcome back, {{ user.username }}! 👋</h1>
+            <p>Continue your learning journey and achieve your goals.</p>
+        </div>
+
+        <div class="welcome-icon">
+            🎓
+        </div>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card enrolled-card">
+            <div class="stat-icon">📚</div>
+            <div>
+                <p>My Enrolled Courses</p>
+                <h2>{{ course_count }}</h2>
+                <a href="{% url 'my_courses' %}">View My Courses →</a>
+            </div>
+        </div>
+
+        <div class="stat-card available-card">
+            <div class="stat-icon">🎯</div>
+            <div>
+                <p>Total Available Courses</p>
+                <h2>{{ total_courses }}</h2>
+                <a href="{% url 'courses' %}">Explore Courses →</a>
+            </div>
+        </div>
+
+        <div class="stat-card notification-stat-card">
+            <div class="stat-icon">🔔</div>
+            <div>
+                <p>New Notifications</p>
+                <h2>{{ unread_count }}</h2>
+                <a href="#notifications">View Notifications →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Notifications Section -->
+    <div class="notification-section" id="notifications">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">STAY UPDATED</span>
+                <h2>Notifications 🔔</h2>
+            </div>
+
+            <span class="notification-count">
+                {{ unread_count }} New
+            </span>
+        </div>
+
+        <div class="notification-list">
+
+            {% for notification in notifications %}
+
+                <form method="POST"
+                      action="{% url 'mark_notification_read' notification.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                        class="notification-card
+                        {% if notification.is_read %}
+                            read-notification
+                        {% else %}
+                            unread-notification
+                        {% endif %}">
+
+                        <div class="notification-icon">
+                            {% if notification.is_read %}
+                                ✓
+                            {% else %}
+                                🔔
+                            {% endif %}
+                        </div>
+
+                        <div class="notification-content">
+                            <p>{{ notification.message }}</p>
+
+                            <span>
+                                {{ notification.created_at|date:"d M Y, h:i A" }}
+                            </span>
+                        </div>
+
+                        <div class="notification-status">
+                            {% if notification.is_read %}
+                                <span class="read-label">Read</span>
+                            {% else %}
+                                <span class="unread-label">
+                                    Mark as Read →
+                                </span>
+                            {% endif %}
+                        </div>
+
+                    </button>
+
+                </form>
+
+            {% empty %}
+
+                <div class="empty-notification">
+                    <div>📭</div>
+                    <h3>No Notifications</h3>
+                    <p>You are all caught up! New updates will appear here.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">QUICK ACCESS</span>
+                <h2>Continue Learning</h2>
+            </div>
+        </div>
+
+        <div class="action-grid">
+
+            <a href="{% url 'my_courses' %}" class="action-card">
+                <div class="action-icon">📖</div>
+                <h3>My Courses</h3>
+                <p>Access your enrolled courses and learning materials.</p>
+                <span>Open Courses →</span>
+            </a>
+
+            <a href="{% url 'courses' %}" class="action-card">
+                <div class="action-icon">🚀</div>
+                <h3>Explore Courses</h3>
+                <p>Discover new courses and improve your skills.</p>
+                <span>Explore Now →</span>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

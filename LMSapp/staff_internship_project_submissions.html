@@ -1,0 +1,103 @@
+{% extends 'LMSapp/base.html' %}
+{% block title %}Project Submissions{% endblock %}
+
+{% block content %}
+<div class="staff-submissions-container">
+
+    <div class="staff-submissions-header">
+        <h2>Internship Project Submissions</h2>
+        <p>View and review projects submitted by your assigned batch students.</p>
+    </div>
+
+    {% for submission in submissions %}
+
+        <div class="staff-submission-card">
+
+            <div class="submission-heading">
+                <h3>{{ submission.project.title }}</h3>
+
+                <span class="submission-status">
+                    {{ submission.get_status_display }}
+                </span>
+            </div>
+
+            <p>
+                <strong>Student:</strong>
+                {{ submission.student.username }}
+            </p>
+
+            <p>
+                <strong>Internship:</strong>
+                {{ submission.project.batch.internship.title }}
+            </p>
+
+            <p>
+                <strong>Batch:</strong>
+                Week {{ submission.project.batch.batch_number }}
+            </p>
+
+            <p>
+                <strong>Submitted Date:</strong>
+                {{ submission.submitted_at|date:"d-m-Y H:i" }}
+            </p>
+
+            <div class="submission-links">
+
+                {% if submission.project_file %}
+                    <a href="{{ submission.project_file.url }}"
+                       target="_blank">
+                        Download Student ZIP
+                    </a>
+                {% endif %}
+
+                {% if submission.github_url %}
+                    <a href="{{ submission.github_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Project
+                    </a>
+                {% endif %}
+
+            </div>
+
+            <a href="{% url 'review_internship_project' submission.id %}"
+               class="review-project-button">
+                Review Project
+            </a>
+
+            {% if submission.status == 'APPROVED' %}
+
+                {% if submission.completion_request %}
+
+                    <p class="completion-request-status">
+                        Completion Request:
+                        {{ submission.completion_request.get_status_display }}
+                    </p>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{% url 'send_internship_completion_to_admin' submission.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="send-admin-button">
+                            Send Completion Request to Admin
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="staff-submission-empty">
+            <h3>No Project Submissions Yet</h3>
+            <p>Student submissions will appear here.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

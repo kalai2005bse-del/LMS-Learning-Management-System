@@ -1,0 +1,266 @@
+
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}LMS Academy - Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="academy-hero">
+
+    <div class="academy-hero-content">
+
+        <span class="academy-tag">
+            WELCOME TO LMS ACADEMY
+        </span>
+
+        <h1>
+            Growth Through Learning.
+            <span>Build Your Future.</span>
+        </h1>
+
+        <p>
+            Learn new technologies, improve your programming skills
+            and prepare yourself for a successful career with LMS Academy.
+        </p>
+
+        <div class="academy-buttons">
+
+            <a href="{% url 'courses' %}" class="academy-primary-btn">
+                Explore Courses
+            </a>
+
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="academy-secondary-btn">
+                    Join Now
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="academy-logo-area">
+
+        <img
+            src="{% static 'LMSapp/images/LMS.webp' %}"
+            alt="LMS Academy Logo"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION VIDEO SECTION -->
+<section class="academy-video-section">
+
+    <div class="academy-video-heading">
+
+        <span>DISCOVER OUR ACADEMY</span>
+
+        <h2>Welcome to LMS Academy</h2>
+
+        <p>
+            Watch our introduction and discover how LMS Academy
+            supports your learning journey.
+        </p>
+
+    </div>
+
+    <div class="academy-video-container">
+
+        <video autoplay muted playsinline controls>
+
+            <source
+                src="{% static 'LMSapp/videos/home_intro.mp4' %}"
+                type="video/mp4"
+            >
+
+            Your browser does not support HTML5 video.
+
+        </video>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="home-contact" id="contact">
+
+    <div class="home-contact-heading">
+
+        <span>CONTACT US</span>
+
+        <h2>Get In Touch With Us</h2>
+
+        <p>
+            We are here to help you start your learning journey.
+        </p>
+
+    </div>
+
+    <div class="home-contact-grid">
+
+        <div class="home-contact-card">
+
+            <span>📍</span>
+
+            <h3>Our Location</h3>
+
+            <p>
+                Madurai, Tamil Nadu, India
+            </p>
+
+        </div>
+
+        <div class="home-contact-card">
+
+            <span>✉️</span>
+
+            <h3>Email Address</h3>
+
+            <p>
+                <a href="mailto:kalai2005.b.se@gmail.com">
+                    kalai2005.b.se@gmail.com
+                </a>
+            </p>
+
+        </div>
+
+        <div class="home-contact-card">
+
+            <span>🌆</span>
+
+            <h3>Our City</h3>
+
+            <p>
+                Madurai, Tamil Nadu, India
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="home-contact-button">
+
+        <a href="{% url 'contact' %}" class="academy-primary-btn">
+            Send an Enquiry
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- LMS FEATURES SECTION -->
+<section class="academy-features">
+
+    <div class="academy-features-heading">
+
+        <span>WHY CHOOSE US</span>
+
+        <h2>Our Learning Features</h2>
+
+        <p>
+            Everything you need to learn, practice and track your progress.
+        </p>
+
+    </div>
+
+    <div class="academy-features-grid">
+
+        <div class="academy-feature-card">
+
+            <span>📚</span>
+
+            <h3>Comprehensive Curriculum</h3>
+
+            <p>
+                Learn programming concepts through structured courses and lessons.
+            </p>
+
+        </div>
+
+        <div class="academy-feature-card">
+
+            <span>💻</span>
+
+            <h3>Learning Materials</h3>
+
+            <p>
+                Access course videos, documents and learning resources.
+            </p>
+
+        </div>
+
+        <div class="academy-feature-card">
+
+            <span>📝</span>
+
+            <h3>Daily Assessments</h3>
+
+            <p>
+                Practice your knowledge with daily questions and assessments.
+            </p>
+
+        </div>
+
+        <div class="academy-feature-card">
+
+            <span>📊</span>
+
+            <h3>Progress Tracking</h3>
+
+            <p>
+                Track your video learning and assessment performance.
+            </p>
+
+        </div>
+
+        <div class="academy-feature-card">
+
+            <span>👨‍🏫</span>
+
+            <h3>Dedicated Staff Support</h3>
+
+            <p>
+                Get guidance and feedback from assigned trainers.
+            </p>
+
+        </div>
+
+        <div class="academy-feature-card">
+
+            <span>🎓</span>
+
+            <h3>Course Certificate</h3>
+
+            <p>
+                Receive your certificate after completing the course requirements.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPLORE COURSES BUTTON -->
+<section class="academy-course-cta">
+    <h2>Ready to Start Learning?</h2>
+    <p>
+        Explore our courses and take the next step in your learning journey.
+    </p>
+    <a href="{% url 'courses' %}" class="academy-primary-btn">
+        Explore All Courses
+    </a>
+</section>
+{% endblock %}

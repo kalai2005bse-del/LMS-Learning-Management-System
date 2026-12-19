@@ -1,0 +1,138 @@
+{% extends 'LMSapp/base.html' %}
+{% block title %}Internship Completion Requests{% endblock %}
+
+{% block content %}
+<div class="admin-internship-container">
+
+    <div class="page-header">
+        <h2>Internship Completion Requests</h2>
+        <p>Review staff-verified internship project completions.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% for item in completion_requests %}
+
+        <div class="completion-card">
+
+            <div class="card-top">
+                <h3>{{ item.submission.student.username }}</h3>
+
+                <span class="status-badge
+                    {% if item.status == 'PENDING' %}pending
+                    {% elif item.status == 'APPROVED' %}approved
+                    {% else %}rejected{% endif %}">
+                    {{ item.get_status_display }}
+                </span>
+            </div>
+
+            <div class="details-grid">
+
+                <div>
+                    <strong>Internship</strong>
+                    <p>{{ item.submission.project.batch.internship.title }}</p>
+                </div>
+
+                <div>
+                    <strong>Batch</strong>
+                    <p>{{ item.submission.project.batch.batch_number }}</p>
+                </div>
+
+                <div>
+                    <strong>Project</strong>
+                    <p>{{ item.submission.project.title }}</p>
+                </div>
+
+                <div>
+                    <strong>Project Marks</strong>
+                    <p>{{ item.submission.marks|default:"Not given" }} / 100</p>
+                </div>
+
+                <div>
+                    <strong>Staff</strong>
+                    <p>{{ item.requested_by.username }}</p>
+                </div>
+
+                <div>
+                    <strong>Requested Date</strong>
+                    <p>{{ item.requested_at|date:"d-m-Y H:i" }}</p>
+                </div>
+
+            </div>
+
+            <div class="feedback-section">
+                <strong>Staff Feedback</strong>
+                <p>
+                    {{ item.submission.feedback|default:"No staff feedback." }}
+                </p>
+            </div>
+
+            {% if item.status == 'PENDING' %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="request_id"
+                           value="{{ item.id }}">
+
+                    <label>Admin Feedback</label>
+
+                    <textarea name="admin_feedback"
+                              rows="3"
+                              placeholder="Enter your review feedback..."></textarea>
+
+                    <div class="action-buttons">
+
+                        <button type="submit"
+                                name="action"
+                                value="APPROVED"
+                                class="approve-btn">
+                            Approve
+                        </button>
+
+                        <button type="submit"
+                                name="action"
+                                value="REJECTED"
+                                class="reject-btn">
+                            Reject
+                        </button>
+
+                    </div>
+                </form>
+
+            {% else %}
+
+                <div class="admin-review">
+                    <strong>Admin Feedback</strong>
+                    <p>{{ item.admin_feedback|default:"No feedback provided." }}</p>
+
+                    <strong>Reviewed By</strong>
+                    <p>{{ item.reviewed_by.username|default:"-" }}</p>
+
+                    <strong>Reviewed Date</strong>
+                    <p>{{ item.reviewed_at|date:"d-m-Y H:i"|default:"-" }}</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            <h3>No Completion Requests</h3>
+            <p>Staff completion requests will appear here.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

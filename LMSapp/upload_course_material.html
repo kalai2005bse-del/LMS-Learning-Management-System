@@ -1,0 +1,114 @@
+{% extends 'LMSapp/base.html' %}
+{% block title %}Upload Course Materials{% endblock %}
+
+{% block content %}
+<section class="upload-page">
+
+    <div class="upload-header">
+        <div class="header-icon">📚</div>
+        <div>
+            <h1>Upload Course Materials</h1>
+            <p>Share PDF notes and video lessons with your assigned students.</p>
+        </div>
+    </div>
+
+    <div class="upload-container">
+
+        <div class="upload-info">
+            <h2>Learning Resources</h2>
+            <p>
+                Upload your course materials here. Students can access
+                these resources from their enrolled courses.
+            </p>
+
+            <div class="info-item">
+                <span>📄</span>
+                <div>
+                    <h3>PDF Notes</h3>
+                    <p>Upload study materials and documentation.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>🎥</span>
+                <div>
+                    <h3>Video Lessons</h3>
+                    <p>Upload MP4 videos for your students.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>🔗</span>
+                <div>
+                    <h3>Video URL</h3>
+                    <p>Add an external video link if required.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-form-section">
+            <h2>Material Details</h2>
+            <p class="form-subtitle">Enter the material information below.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Select Course</label>
+                    <select name="course" required>
+                        <option value="">Choose Course</option>
+                        {% for course in assigned_courses %}
+                            <option value="{{ course.id }}">
+                                {{ course.course_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Material Title</label>
+                    <input type="text" name="title"
+                           placeholder="Enter material title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description"
+                              placeholder="Describe the learning material..."
+                              rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload PDF</label>
+                    <div class="file-upload">
+                        <span>📄</span>
+                        <input type="file" name="pdf_file" accept=".pdf">
+                    </div>
+                    <small>Choose a PDF document.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload MP4 Video</label>
+                    <div class="file-upload">
+                        <span>🎬</span>
+                        <input type="file" name="video_file" accept="video/mp4">
+                    </div>
+                    <small>Choose an MP4 video file.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Video URL <span>(Optional)</span></label>
+                    <input type="url" name="video_url"
+                           placeholder="https://example.com/video">
+                </div>
+
+                <button type="submit" class="upload-btn">
+                    <span>⬆</span> Upload Material
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

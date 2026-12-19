@@ -1,0 +1,153 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}Explore Courses{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/courses.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="course-search">
+    <div class="course-search-content">
+        <span class="course-tag">LEARN • BUILD • GROW</span>
+        <h2>Explore Our Courses</h2>
+        <p>Find the right course and build your skills for the future.</p>
+
+        <form method="GET" action="{% url 'courses' %}" class="course-search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search your course..."
+                value="{{ request.GET.search }}"
+            >
+
+            <select name="category">
+                <option value="">All Categories</option>
+                <option value="Programming" {% if request.GET.category == 'Programming' %}selected{% endif %}>Programming</option>
+                <option value="Web Development" {% if request.GET.category == 'Web Development' %}selected{% endif %}>Web Development</option>
+                <option value="Database" {% if request.GET.category == 'Database' %}selected{% endif %}>Database</option>
+                <option value="Data Science" {% if request.GET.category == 'Data Science' %}selected{% endif %}>Data Science</option>
+            </select>
+
+            <button type="submit">Search Courses</button>
+        </form>
+    </div>
+</section>
+
+<section class="courses-page">
+
+    <div class="courses-heading">
+        <span>OUR LEARNING PROGRAMS</span>
+        <h1>Discover Our Courses</h1>
+        <p>Choose your course and start learning today!</p>
+    </div>
+
+    <div class="course-container">
+
+        {% for course in courses %}
+
+        <div class="course-card">
+
+            <div class="course-card-top">
+                <p class="course-category">{{ course.category }}</p>
+                <span class="course-duration">{{ course.duration }}</span>
+            </div>
+
+            <div class="course-logo">
+
+                {% if 'Python' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python Logo">
+
+                {% elif 'Java Programming' in course.course_name or course.course_name == 'Java' %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java Logo">
+
+                {% elif 'JavaScript' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript Logo">
+
+                {% elif 'HTML' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML Logo">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS Logo">
+
+                {% elif 'React' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React Logo">
+
+                {% elif 'MySQL' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL Logo">
+
+                {% elif 'C++' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++ Logo">
+
+                {% elif course.course_name == 'C' or 'C Programming' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C Logo">
+
+                {% elif 'Machine Learning' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="Machine Learning Logo">
+
+                {% elif 'Full Stack' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML Logo">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS Logo">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript Logo">
+
+                {% elif 'PHP' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP Logo">
+
+                {% elif 'Software Testing' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" alt="Selenium Logo">
+
+                {% elif 'Data Science' in course.course_name %}
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="Pandas Logo">
+
+                {% elif 'SAP' in course.course_name %}
+                    <img src="https://cdn.simpleicons.org/sap/0FA6D6" alt="SAP Logo">
+
+                {% else %}
+                    <span class="default-course-icon">📚</span>
+                {% endif %}
+
+            </div>
+
+            <div class="course-card-content">
+
+                <h3>{{ course.course_name }}</h3>
+
+                <p class="course-description">
+                    {{ course.description }}
+                </p>
+
+                <!-- Course Type and Fee -->
+                <div class="course-price-section">
+
+                    {% if course.course_type == 'FREE' %}
+                        <span class="course-type-badge free-badge">FREE COURSE</span>
+                        <p class="course-fee free-fee">₹0 <small>Free</small></p>
+
+                    {% elif course.course_type == 'PAID' %}
+                        <span class="course-type-badge paid-badge">PAID COURSE</span>
+                        <p class="course-fee">
+                            ₹{{ course.fee|floatformat:2 }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+                <div class="course-card-footer">
+                    <a href="{% url 'course_details' course.id %}" class="view-btn">
+                        View Course <span>→</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="no-courses">
+            <span>📚</span>
+            <h3>No Courses Found</h3>
+            <p>Try another course name or category.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

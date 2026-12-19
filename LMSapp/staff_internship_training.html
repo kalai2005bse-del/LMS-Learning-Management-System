@@ -1,0 +1,50 @@
+{% extends 'LMSapp/base.html' %}
+{% block title %}Internship Training{% endblock %}
+
+{% block content %}
+<div class="internship-training-container">
+    <h2>Internship Training</h2>
+    <p>View your assigned internship batches and students.</p>
+
+    {% for batch in batches %}
+
+    <div class="training-card">
+
+        <h3>{{ batch.internship.title }}</h3>
+
+        <p><strong>Company:</strong> {{ batch.internship.company_name }}</p>
+        <p><strong>Batch:</strong> Week {{ batch.batch_number }}</p>
+        <p><strong>Start Date:</strong> {{ batch.start_date }}</p>
+        <p><strong>End Date:</strong> {{ batch.end_date }}</p>
+
+        <h4>Assigned Students</h4>
+
+        {% for application in batch.applications.all %}
+
+        <div class="training-student">
+            <p><strong>Student:</strong> {{ application.student.username }}</p>
+            <p><strong>Email:</strong> {{ application.student.email }}</p>
+            <p><strong>Application Status:</strong> {{ application.get_status_display }}</p>
+
+            {% if application.resume %}
+                <a href="{{ application.resume.url }}" target="_blank">
+                    View Resume
+                </a>
+            {% endif %}
+        </div>
+
+        {% empty %}
+            <p>No students assigned to this batch yet.</p>
+        {% endfor %}
+
+    </div>
+
+    {% empty %}
+
+        <p>No internship batches have been assigned to you yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

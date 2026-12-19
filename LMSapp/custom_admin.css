@@ -1,0 +1,171 @@
+
+/* DASHBOARD CARDS */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.dashboard-card {
+    padding: 25px;
+    border-radius: 12px;
+    color: #172554;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.10);
+}
+
+.dashboard-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h2 {
+    font-size: 32px;
+    margin: 0;
+    color: #172554;
+}
+
+/* EXISTING CARD COLORS */
+
+.students {
+    background-color: #dbeafe;
+}
+
+.courses {
+    background-color: #dcfce7;
+}
+
+.enrollments {
+    background-color: #fef3c7;
+}
+
+.staff {
+    background-color: #f3e8ff;
+}
+
+.enquiries {
+    background-color: #ffe4e6;
+}
+
+.unread {
+    background-color: #ffedd5;
+}
+
+/* PAYMENT CARD COLORS */
+
+.payments {
+    background-color: #e0f2fe;
+}
+
+.successful {
+    background-color: #dcfce7;
+}
+
+.revenue {
+    background-color: #fef3c7;
+}
+
+/* TABLE DESIGN */
+
+.enquiry-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.enquiry-table th {
+    background-color: #172554;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.enquiry-table td {
+    padding: 13px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #334155;
+}
+
+.enquiry-table tr:hover {
+    background-color: #eff6ff;
+}
+
+.enquiry-table td:last-child {
+    font-weight: bold;
+}
+
+.enquiry-table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* SECTION HEADINGS */
+
+.dashboard-cards + h2 {
+    color: #172554;
+    margin-top: 35px;
+    font-size: 23px;
+}
+
+.admin-completion-section h2 {
+    color: #172554;
+    font-size: 23px;
+}
+
+.admin-completion-section p {
+    color: #64748b;
+}
+
+/* VIEW ENQUIRIES LINK */
+
+.view-enquiries {
+    margin: 20px 0 30px;
+}
+
+.view-enquiries a {
+    display: inline-block;
+    background-color: #172554;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.view-enquiries a:hover {
+    background-color: #2563eb;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .enquiry-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

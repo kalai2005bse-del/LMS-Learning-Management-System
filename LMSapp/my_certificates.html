@@ -1,0 +1,32 @@
+{% extends 'LMSapp/base.html' %}
+{% block title %}My Certificates{% endblock %}
+
+{% block content %}
+
+<div class="my-certificates-container">
+    <h1>🎓 My Certificates</h1>
+    <p>View and download your course completion certificates.</p>
+    {% for certificate in certificates %}
+        <div class="my-certificate-card">
+            <h2>{{ certificate.completion.enrollment.course.course_name }}</h2>
+            <p>
+                Certificate ID:
+                <strong>{{ certificate.certificate_number }}</strong>
+            </p>
+            <p>
+                Issued Date:
+                {{ certificate.issued_at|date:"d-m-Y" }}
+            </p>
+            <a href="{% url 'view_certificate' certificate.id %}"
+               class="view-certificate-btn">
+                🎓 View / Download Certificate
+            </a>
+        </div>
+    {% empty %}
+        <div class="no-certificate">
+            <h3>📄 No Certificates Available</h3>
+            <p>Your certificate will appear here after Admin issues it.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

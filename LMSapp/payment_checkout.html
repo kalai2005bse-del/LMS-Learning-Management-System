@@ -1,0 +1,98 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}Demo Course Payment{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/payment_checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="payment-container">
+
+    <div class="payment-card">
+
+        <div class="payment-icon">🎓</div>
+
+        <h1>Course Payment</h1>
+
+        <p class="payment-subtitle">
+            Demo payment for your selected course.
+        </p>
+
+        <div class="payment-course-info">
+
+            <h2>{{ course.course_name }}</h2>
+
+            <p>Course Duration: {{ course.duration }}</p>
+
+            <div class="payment-amount">
+                ₹{{ course.fee|floatformat:2 }}
+            </div>
+
+        </div>
+
+        <div class="qr-section">
+
+            <h3>Demo QR Code</h3>
+
+            <div class="demo-qr">
+                <svg viewBox="0 0 200 200"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Decorative demo QR pattern">
+
+                    <rect width="200" height="200" fill="white"/>
+
+                    <g fill="#172554">
+                        <path d="M10 10h60v60H10z M20 20v40h40V20z M30 30h20v20H30z"/>
+                        <path d="M130 10h60v60h-60z M140 20v40h40V20z M150 30h20v20h-20z"/>
+                        <path d="M10 130h60v60H10z M20 140v40h40v-40z M30 150h20v20H30z"/>
+
+                        <path d="M85 10h10v10H85z M105 10h10v20h-10z
+                        M80 35h15v10H80z M105 40h10v15h-10z
+                        M80 60h10v10H80z M100 65h20v10h-20z
+                        M80 85h10v20H80z M100 90h10v10h-10z
+                        M120 85h10v10h-10z M140 85h10v20h-10z
+                        M160 85h10v10h-10z M180 85h10v15h-10z
+                        M85 115h20v10H85z M115 110h10v20h-10z
+                        M135 115h20v10h-20z M165 110h10v20h-10z
+                        M80 140h10v10H80z M100 140h20v10h-20z
+                        M130 140h10v20h-10z M150 140h10v10h-10z
+                        M175 140h15v10h-15z
+                        M85 165h15v10H85z M110 165h10v20h-10z
+                        M135 170h20v10h-20z M165 165h10v20h-10z"/>
+                    </g>
+
+                </svg>
+            </div>
+
+            <p class="qr-note">
+                This is a sample QR-style design for project demonstration only.
+                It cannot process real payments.
+            </p>
+
+        </div>
+
+        <form method="POST" action="{% url 'verify_payment' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="course_id" value="{{ course.id }}">
+
+            <button type="submit" class="payment-btn">
+                Confirm Demo Payment
+            </button>
+
+        </form>
+
+        <p class="payment-note">
+            Demo Only – No real money is transferred.
+        </p>
+
+        <a href="{% url 'course_details' course.id %}" class="back-link">
+            ← Back to Course
+        </a>
+    </div>
+</div>
+{% endblock %}

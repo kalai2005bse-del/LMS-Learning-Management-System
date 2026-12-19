@@ -1,0 +1,167 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+{% block title %}Daily Assessment{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'LMSapp/student_daily_assessment.css' %}">
+<section class="assessment-page">
+    <!-- Page Header -->
+    <div class="assessment-header">
+        <div class="header-content">
+            <span class="assessment-label">DAILY LEARNING</span>
+            <h1>Daily Assessment</h1>
+            <p>Challenge yourself, test your knowledge and track your learning progress.</p>
+        </div>
+        <div class="header-icon">📝</div>
+    </div>
+
+    <!-- Course Information -->
+    <div class="assessment-course-card">
+        <div class="course-info">
+            <span class="course-tag">YOUR COURSE</span>
+            <h2>{{ day.course.course_name }}</h2>
+            <h3>Day {{ day.day_number }} — {{ day.title }}</h3>
+            <p>{{ day.description }}</p>
+        </div>
+
+        <div class="course-icon">🎓</div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="assessment-instructions">
+        <div class="instruction-icon">ℹ️</div>
+
+        <div>
+            <h3>Assessment Instructions</h3>
+            <ul>
+                <li>Read every question carefully before answering.</li>
+                <li>MCQ questions require you to select one option.</li>
+                <li>Written questions require your own answer.</li>
+                <li>Review all your answers before submitting.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Questions Form -->
+    <form method="POST"
+          action="{% url 'submit_daily_assessment' day.id %}">
+
+        {% csrf_token %}
+
+        <div class="questions-heading">
+            <div>
+                <span class="section-label">TEST YOUR KNOWLEDGE</span>
+                <h2>Assessment Questions</h2>
+            </div>
+
+            <span class="question-count">
+                {{ questions|length }} Questions
+            </span>
+        </div>
+
+        {% for question in questions %}
+
+            <div class="student-question-card">
+
+                <div class="question-top">
+                    <span class="question-number">
+                        <span class="number-circle">{{ forloop.counter }}</span>
+                        Question {{ forloop.counter }}
+                    </span>
+
+                    <span class="question-marks">
+                        {{ question.marks }} Marks
+                    </span>
+                </div>
+
+                <h3 class="question-title">
+                    {{ question.question }}
+                </h3>
+
+                {% if question.question_type == 'MCQ' %}
+
+                    <div class="student-mcq-options">
+
+                        <label class="option-card">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="A"
+                                   required>
+                            <span class="option-letter">A</span>
+                            <span class="option-text">{{ question.option_a }}</span>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="B">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">{{ question.option_b }}</span>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="C">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">{{ question.option_c }}</span>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="D">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">{{ question.option_d }}</span>
+                        </label>
+
+                    </div>
+
+                {% elif question.question_type == 'WRITTEN' %}
+
+                    <div class="written-answer">
+                        <label for="answer_{{ question.id }}">
+                            Your Answer
+                        </label>
+
+                        <textarea
+                            id="answer_{{ question.id }}"
+                            name="question_{{ question.id }}"
+                            rows="5"
+                            placeholder="Write your answer here..."
+                            required></textarea>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-questions">
+                <div class="empty-icon">📚</div>
+                <h3>No Questions Available</h3>
+                <p>Please check again later. Your trainer may add questions soon.</p>
+            </div>
+
+        {% endfor %}
+
+        {% if questions %}
+            <div class="assessment-submit-area">
+                <div class="submit-message">
+                    <span class="submit-icon">✓</span>
+                    <div>
+                        <h3>Ready to Submit?</h3>
+                        <p>Make sure you have reviewed all your answers.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-assessment-btn">
+                    Submit Assessment
+                    <span>→</span>
+                </button>
+            </div>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}

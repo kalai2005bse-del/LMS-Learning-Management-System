@@ -1,0 +1,154 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'LMSapp/profile.css' %}">
+<section class="profile-section">
+    <div class="profile-header">
+        {% if user.is_staff and not user.is_superuser %}
+            <span>STAFF ACCOUNT</span>
+        {% else %}
+            <span>STUDENT ACCOUNT</span>
+        {% endif %}
+        <h1>My Profile</h1>
+        <p>View and manage your personal account information.</p>
+    </div>
+    <div class="profile-card">
+        <div class="profile-top">
+            <div class="profile-avatar">
+                {% if user.is_staff and not user.is_superuser %}
+                    {% if staff_profile.profile_picture %}
+                        <img src="{{ staff_profile.profile_picture.url }}"
+                             alt="Staff Profile Picture"
+                             class="profile-picture">
+                    {% elif staff_profile.gender == 'Female' %}
+                        <img src="{% static 'LMSapp/images/female_staff.png' %}"
+                             alt="Female Staff"
+                             class="profile-picture">
+                    {% elif staff_profile.gender == 'Male' %}
+                        <img src="{% static 'LMSapp/images/male_staff.png' %}"
+                             alt="Male Staff"
+                             class="profile-picture">
+                    {% else %}
+                        <img src="{% static 'LMSapp/images/LMS.webp' %}"
+                             alt="Default Staff"
+                             class="profile-picture">
+                    {% endif %}
+                {% else %}
+                    {{ user.username|first|upper }}
+                {% endif %}
+            </div>
+
+            <div class="profile-welcome">
+                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                <p>@{{ user.username }}</p>
+                <span class="profile-status">Active Account</span>
+            </div>
+        </div>
+        <!-- STAFF PHOTO UPLOAD -->
+        {% if user.is_staff and not user.is_superuser %}
+            <div class="staff-photo-upload">
+                <h3>Update Profile Picture</h3>
+                <p>Upload your own profile photo.</p>
+                <form method="POST"
+                      enctype="multipart/form-data"
+                      class="photo-upload-form">
+                    {% csrf_token %}
+                    <input type="file"name="profile_picture"accept="image/*"required>
+                    <button type="submit" class="upload-photo-btn">
+                        Upload / Change Photo
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+        <div class="profile-divider"></div>
+        <!-- PERSONAL INFORMATION -->
+        <h3 class="details-heading">Personal Information</h3>
+        <div class="profile-details">
+            <div class="detail-item">
+                <span class="detail-icon">👤</span>
+                <div>
+                    <label>Username</label>
+                    <p>{{ user.username }}</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-icon">📝</span>
+                <div>
+                    <label>First Name</label>
+                    <p>{{ user.first_name|default:"Not provided" }}</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-icon">📝</span>
+                <div>
+                    <label>Last Name</label>
+                    <p>{{ user.last_name|default:"Not provided" }}</p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-icon">✉️</span>
+                <div>
+                    <label>Email Address</label>
+                    <p>{{ user.email|default:"Not provided" }}</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+
+                <span class="detail-icon">
+                    {% if user.is_staff and not user.is_superuser %}
+                        {% if staff_profile.gender == 'Male' %}
+                            👨
+                        {% elif staff_profile.gender == 'Female' %}
+                            👩
+                        {% else %}
+                            🧑
+                        {% endif %}
+                    {% else %}
+                        {% if student_profile.gender == 'Male' %}
+                            👨
+                        {% elif student_profile.gender == 'Female' %}
+                            👩
+                        {% else %}
+                            🧑
+                        {% endif %}
+                    {% endif %}
+                </span>
+
+                <div>
+                    <label>Gender</label>
+                    {% if user.is_staff and not user.is_superuser %}
+                        <p>{{ staff_profile.gender|default:"Not provided" }}</p>
+                    {% else %}
+                        <p>{{ student_profile.gender|default:"Not provided" }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% if user.is_staff and not user.is_superuser %}
+                <div class="detail-item">
+                    <span class="detail-icon">🎓</span>
+                    <div>
+                        <label>Staff Role</label>
+                        <p>{{ staff_profile.role|default:"Not provided" }}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        <div class="profile-actions">
+            <a href="{% url 'dashboard' %}" class="profile-btn back-btn">
+                ← Back to Dashboard
+            </a>
+            <a href="{% url 'edit_profile' %}" class="profile-btn edit-btn">
+                ✏️ Edit Profile
+            </a>
+            <a href="{% url 'change_password' %}" class="profile-btn password-btn">
+                🔒 Change Password
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

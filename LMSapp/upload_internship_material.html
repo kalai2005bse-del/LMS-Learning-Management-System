@@ -1,0 +1,58 @@
+{% extends 'LMSapp/base.html' %}
+
+{% block title %}Upload Internship Material{% endblock %}
+{% block content %}
+<div class="internship-upload-container">
+
+    <h2>Upload Learning Material</h2>
+    <p>Upload learning materials for your assigned internship batch.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Select Internship Batch</label>
+        <select name="batch" required>
+            <option value="">Choose Batch</option>
+
+            {% for batch in batches %}
+                <option value="{{ batch.id }}">
+                    {{ batch.internship.title }}
+                    - Week {{ batch.batch_number }}
+                </option>
+            {% empty %}
+                <option value="">No batches assigned</option>
+            {% endfor %}
+        </select>
+
+        <label>Material Title</label>
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter material title"
+            required
+        >
+
+        <label>Description</label>
+        <textarea
+            name="description"
+            placeholder="Enter material description"
+        ></textarea>
+
+        <label>Upload File (PDF, DOC, DOCX, PPT, PPTX)</label>
+        <input type="file" name="material_file"
+               accept=".pdf,.doc,.docx,.ppt,.pptx">
+
+        <label>Video URL (Optional)</label>
+        <input
+            type="url"
+            name="video_url"
+            placeholder="Enter video URL"
+        >
+
+        <button type="submit">Upload Material</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

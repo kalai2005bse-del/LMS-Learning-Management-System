@@ -1,0 +1,173 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}My Courses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/my_courses.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="my-courses-section">
+
+    <!-- Page Header -->
+    <div class="my-courses-header">
+        <div>
+            <span class="page-label">MY LEARNING SPACE</span>
+            <h1>My Courses 📚</h1>
+            <p>Continue your learning journey and improve your skills.</p>
+        </div>
+
+        <a href="{% url 'courses' %}" class="explore-btn">
+            + Explore Courses
+        </a>
+    </div>
+
+    <!-- Course Grid -->
+    <div class="my-course-grid">
+
+        {% for enrollment in enrollments %}
+
+        <div class="my-course-card">
+
+            <!-- Course Icon -->
+            <div class="course-card-top">
+                <div class="course-icon">🎓</div>
+
+                <span class="course-status">
+                    Enrolled
+                </span>
+            </div>
+
+            <!-- Course Information -->
+            <div class="course-information">
+
+                <h2>{{ enrollment.course.course_name }}</h2>
+
+                <p class="course-description">
+                    {{ enrollment.course.description }}
+                </p>
+
+                <div class="course-details">
+
+                    <div class="detail-item">
+                        <span>⏳</span>
+                        <div>
+                            <small>Duration</small>
+                            <p>{{ enrollment.course.duration }}</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>📅</span>
+                        <div>
+                            <small>Enrolled On</small>
+                            <p>{{ enrollment.enrolled_at|date:"d-m-Y" }}</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Trainer Information -->
+            <div class="trainer-section">
+
+                <h3>👨‍🏫 Assigned Trainer</h3>
+
+                {% if enrollment.staff_assignment %}
+
+                    <div class="trainer-information">
+
+                        <p>
+                            <strong>Name:</strong>
+                            {{ enrollment.staff_assignment.staff.username }}
+                        </p>
+
+                        <p>
+                            <strong>Role:</strong>
+                            {{ enrollment.staff_assignment.staff.staff_profile.role }}
+                        </p>
+
+                        <p>
+                            <strong>Skills:</strong>
+                            {% for skill in enrollment.staff_assignment.staff.staff_profile.skills.all %}
+                                {{ skill.skill_name }}{% if not forloop.last %}, {% endif %}
+                            {% empty %}
+                                No skills added
+                            {% endfor %}
+                        </p>
+
+                        <p>
+                            <strong>Assigned Date:</strong>
+                            {{ enrollment.staff_assignment.assigned_at|date:"d-m-Y" }}
+                        </p>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="trainer-not-assigned">
+                        <span>ℹ️</span>
+                        Trainer not assigned yet.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Course Actions -->
+            <div class="course-actions">
+
+                <a href="{% url 'course_details' enrollment.course.id %}"
+                   class="view-course-btn">
+                    View Course →
+                </a>
+
+                <a href="{% url 'course_materials' enrollment.course.id %}"
+                   class="materials-btn">
+                    📖 Learning Materials
+                </a>
+
+                <form method="POST"
+                      action="{% url 'unenroll_course' enrollment.course.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="remove-course-btn"
+                            onclick="return confirm('Are you sure you want to remove this course?');">
+                        Remove Course
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-courses">
+
+            <div class="empty-icon">📚</div>
+
+            <h2>No Courses Enrolled Yet</h2>
+
+            <p>
+                You haven't enrolled in any courses.
+                Explore our courses and start learning today!
+            </p>
+
+            <a href="{% url 'courses' %}">
+                Explore Courses →
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+{% endblock %}

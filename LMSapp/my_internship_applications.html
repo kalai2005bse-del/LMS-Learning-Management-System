@@ -1,0 +1,50 @@
+{% extends 'LMSapp/base.html' %}
+
+{% block title %}My Internship Applications{% endblock %}
+{% block content %}
+<div class="my-internship-container">
+    <h2>My Internship Applications</h2>
+    <p>Track your internship application status.</p>
+    {% if applications %}
+        <div class="internship-application-list">
+
+            {% for application in applications %}
+
+                <div class="internship-application-card">
+
+                    <h3>{{ application.internship.title }}</h3>
+
+                    <h4>{{ application.internship.company_name }}</h4>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ application.internship.duration }}
+                    </p>
+
+                    <p>
+                        <strong>Applied Date:</strong>
+                        {{ application.applied_at|date:"d M Y" }}
+                    </p>
+                    <p>
+                        <strong>Application Status:</strong>
+                        {% if application.status == 'PENDING' %}
+                            <span>Pending</span>
+                        {% elif application.status == 'SHORTLISTED' %}
+                            <span>Shortlisted</span>
+                        {% elif application.status == 'SELECTED' %}
+                            <span>Selected</span>
+                        {% elif application.status == 'REJECTED' %}
+                            <span>Rejected</span>
+                        {% endif %}
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>You have not applied for any internships yet.</p>
+        <a href="{% url 'internship_list' %}">
+            Explore Internships
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

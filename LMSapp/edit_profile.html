@@ -1,0 +1,106 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'LMSapp/edit_profile.css' %}">
+
+<section class="edit-profile-section">
+
+    <div class="edit-profile-header">
+        <span>ACCOUNT SETTINGS</span>
+        <h1>Edit Profile</h1>
+        <p>Update your personal information below.</p>
+    </div>
+
+    <div class="edit-profile-card">
+
+        <div class="edit-profile-title">
+            <div class="edit-profile-icon">✏️</div>
+            <div>
+                <h2>Personal Information</h2>
+                <p>Make changes to your profile details.</p>
+            </div>
+        </div>
+
+        <div class="edit-profile-divider"></div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="edit-form-group">
+                <label for="first_name">First Name</label>
+                <input
+                    type="text"
+                    id="first_name"
+                    name="first_name"
+                    value="{{ user.first_name }}"
+                    placeholder="Enter your first name">
+            </div>
+
+            <div class="edit-form-group">
+                <label for="last_name">Last Name</label>
+                <input
+                    type="text"
+                    id="last_name"
+                    name="last_name"
+                    value="{{ user.last_name }}"
+                    placeholder="Enter your last name">
+            </div>
+
+            <div class="edit-form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ user.email }}"
+                    placeholder="Enter your email address">
+            </div>
+
+            <div class="edit-form-group">
+                <label for="gender">Gender</label>
+
+                <select name="gender" id="gender">
+                    <option value="">Select Gender</option>
+
+                    <option value="Male"
+                        {% if student_profile.gender == 'Male' %}selected{% endif %}>
+                        👨 Male
+                    </option>
+
+                    <option value="Female"
+                        {% if student_profile.gender == 'Female' %}selected{% endif %}>
+                        👩 Female
+                    </option>
+
+                    <option value="Other"
+                        {% if student_profile.gender == 'Other' %}selected{% endif %}>
+                        🧑 Other
+                    </option>
+
+                    <option value="Prefer not to say"
+                        {% if student_profile.gender == 'Prefer not to say' %}selected{% endif %}>
+                        Prefer not to say
+                    </option>
+                </select>
+            </div>
+
+            <div class="edit-profile-actions">
+
+                <a href="{% url 'profile' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="update-profile-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LMS Project{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'LMSapp/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <h2 class="logo">🎓 LMS Learning Portal</h2>
+        <ul class="nav-links">
+            {% if user.is_authenticated %}
+
+                {% if user.is_superuser %}
+
+                    <!-- ADMIN NAVBAR -->
+
+                    <li>
+                        <a href="/admin/">Admin Panel</a>
+                    </li>
+
+                {% elif user.is_staff %}
+
+                    <!-- STAFF NAVBAR -->
+
+                    <li>
+                        <a href="{% url 'staff_dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'staff_internship_training' %}">
+                            Internship Training
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'staff_internship_project_submissions' %}">
+                            Project Submissions
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'home' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'courses' %}">
+                            Course
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <!-- STUDENT NAVBAR -->
+
+                    <li>
+                        <a href="{% url 'dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'home' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'courses' %}">
+                            Course
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'my_courses' %}">
+                            My Courses
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'my_daily_assessments' %}">
+                            Daily Assessments
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'my_certificates' %}">
+                            My Certificates
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'student_payment_history' %}">
+                            Payment History
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'internship_list' %}">
+                            Internships
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'my_internship_applications' %}">
+                            My Internship Applications
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'student_internship_training' %}">
+                            My Internship Training
+                        </a>
+                    </li>
+
+                    <!-- NEW INTERNSHIP CERTIFICATE LINK -->
+
+                    <li>
+                        <a href="{% url 'my_internship_certificates' %}">
+                            My Internship Certificates
+                        </a>
+                    </li>
+
+                {% endif %}
+
+                <!-- COMMON LINKS -->
+
+                <li>
+                    <a href="{% url 'about' %}">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'contact' %}">
+                        Contact
+                    </a>
+                </li>
+
+                {% if not user.is_superuser %}
+
+                    <li>
+                        <a href="{% url 'profile' %}">
+                            My Profile
+                        </a>
+                    </li>
+
+                {% endif %}
+
+                <li class="welcome-user">
+                    Welcome, {{ user.username }}
+                </li>
+
+                <li>
+                    <a href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            {% else %}
+
+                <!-- PUBLIC NAVBAR -->
+
+                <li>
+                    <a href="{% url 'home' %}">Home</a>
+                </li>
+
+                <li>
+                    <a href="{% url 'courses' %}">Course</a>
+                </li>
+
+                <li>
+                    <a href="{% url 'about' %}">About</a>
+                </li>
+
+                <li>
+                    <a href="{% url 'contact' %}">Contact</a>
+                </li>
+
+                <li>
+                    <a href="{% url 'login' %}">Login</a>
+                </li>
+
+                <li>
+                    <a href="{% url 'register' %}">Register</a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+    <!-- DJANGO MESSAGES -->
+
+    {% if messages %}
+
+        <div class="messages-container">
+
+            {% for message in messages %}
+
+                <div class="alert-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+    <!-- PAGE CONTENT -->
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

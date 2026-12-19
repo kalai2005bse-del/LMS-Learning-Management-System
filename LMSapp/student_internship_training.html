@@ -1,0 +1,125 @@
+{% extends 'LMSapp/base.html' %}
+
+{% block title %}My Internship Training{% endblock %}
+
+{% block content %}
+<div class="student-internship-container">
+    <h2>My Internship Training</h2>
+    <p>View your internship learning materials and assigned projects.</p>
+
+    {% for batch in batches %}
+
+        <div class="student-internship-card">
+
+            <h3>{{ batch.internship.title }}</h3>
+
+            <p>
+                <strong>Company:</strong>
+                {{ batch.internship.company_name }}
+            </p>
+
+            <p>
+                <strong>Batch:</strong>
+                Week {{ batch.batch_number }}
+            </p>
+
+            <p>
+                <strong>Staff:</strong>
+                {{ batch.assigned_staff.username|default:"Not assigned" }}
+            </p>
+
+            <hr>
+
+            <!-- Learning Materials -->
+
+            <h4>Learning Materials</h4>
+
+            {% for material in batch.learning_materials.all %}
+
+                <div class="student-material">
+
+                    <h4>{{ material.title }}</h4>
+
+                    <p>{{ material.description }}</p>
+
+                    <small>
+                        Uploaded by: {{ material.uploaded_by.username }}
+                    </small>
+
+                    <div class="material-actions">
+
+                        {% if material.material_file %}
+                            <a href="{{ material.material_file.url }}"
+                               target="_blank">
+                                View / Download File
+                            </a>
+                        {% endif %}
+
+                        {% if material.video_url %}
+                            <a href="{{ material.video_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Watch Video
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>No learning materials uploaded yet.</p>
+
+            {% endfor %}
+
+            <hr>
+
+            <!-- Final Internship Projects -->
+
+            <h4>Final Internship Projects</h4>
+
+            {% for project in batch.projects.all %}
+
+                <div class="student-project-card">
+
+                    <h4>{{ project.title }}</h4>
+
+                    <p>{{ project.description }}</p>
+
+                    {% if project.requirements %}
+                        <p>
+                            <strong>Requirements:</strong>
+                            {{ project.requirements }}
+                        </p>
+                    {% endif %}
+
+                    <p>
+                        <strong>Due Date:</strong>
+                        {{ project.due_date|date:"d-m-Y" }}
+                    </p>
+
+                    <a href="{% url 'submit_internship_project' project.id %}"
+                       class="student-project-button">
+                        View Project / Submit Project
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>No final project assigned yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="student-internship-card">
+            <p>You don't have any internship batch assigned yet.</p>
+        </div>
+
+    {% endfor %}
+</div>
+{% endblock %}

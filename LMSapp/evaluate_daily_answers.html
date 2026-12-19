@@ -1,0 +1,94 @@
+{% extends 'LMSapp/base.html' %}
+{% block title %}Evaluate Student Answers{% endblock %}
+
+{% block content %}
+<section class="evaluation-container">
+    <h1>Student Assessment Evaluation</h1>
+    <p>Review all student answers and award marks.</p>
+    {% for answer in student_answers %}
+        <div class="evaluation-card">
+            <h2>{{ answer.question.day.course.course_name }}</h2>
+            <h3>
+                Day {{ answer.question.day.day_number }}
+                - {{ answer.question.day.title }}
+            </h3>
+
+            <p>
+                <strong>Student:</strong>
+                {{ answer.student.username }}
+            </p>
+
+            <p>
+                <strong>Question:</strong>
+                {{ answer.question.question }}
+            </p>
+
+            <p>
+                <strong>Question Type:</strong>
+                {{ answer.question.get_question_type_display }}
+            </p>
+
+            {% if answer.question.question_type == 'MCQ' %}
+
+                <div class="student-written-answer">
+                    <p>
+                        <strong>Student Selected:</strong>
+                        {{ answer.selected_option }}
+                    </p>
+
+                    <p>
+                        <strong>Correct Answer:</strong>
+                        {{ answer.question.correct_option }}
+                    </p>
+
+                    <p>
+                        <strong>Marks:</strong>
+                        {{ answer.marks_obtained }} /
+                        {{ answer.question.marks }}
+                    </p>
+
+                    {% if answer.is_correct %}
+                        <p>Correct Answer</p>
+                    {% else %}
+                        <p>Wrong Answer</p>
+                    {% endif %}
+                </div>
+
+            {% elif answer.question.question_type == 'WRITTEN' %}
+
+                <div class="student-written-answer">
+                    <strong>Student Written Answer:</strong>
+                    <p>{{ answer.written_answer }}</p>
+                </div>
+
+                <p>
+                    <strong>Maximum Marks:</strong>
+                    {{ answer.question.marks }}
+                </p>
+
+                {% if answer.is_evaluated %}
+
+                    <p>
+                        <strong>Marks Awarded:</strong>
+                        {{ answer.marks_obtained }} /
+                        {{ answer.question.marks }}
+                    </p>
+                    <p>Evaluation Completed</p>
+                {% else %}
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden"name="answer_id"value="{{ answer.id }}">
+                        <label>Enter Marks:</label>
+                        <input type="number"name="marks"min="0" max="{{ answer.question.marks }}"required>
+                        <button type="submit">
+                            Submit Evaluation
+                        </button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No student answers submitted yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

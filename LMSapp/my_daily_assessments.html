@@ -1,0 +1,366 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}My Daily Assessments{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/my_daily_assessments.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="daily-assessments-page">
+    <!-- Header -->
+    <div class="assessment-header">
+        <div class="header-content">
+            <span class="page-label">STUDENT LEARNING PORTAL</span>
+            <h1>My Daily Assessments</h1>
+            <p>Practice daily, track your performance and improve your skills.</p>
+        </div>
+        <div class="assessment-header-icon">🎯</div>
+    </div>
+
+    <!-- Overall Performance -->
+    <section class="overall-performance">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">YOUR RESULTS</span>
+                <h2>Overall Course Performance</h2>
+                <p>Check your assessment progress for each enrolled course.</p>
+            </div>
+        </div>
+
+        <div class="performance-grid">
+
+            {% for course in enrolled_courses %}
+
+            <div class="performance-card">
+
+                <div class="performance-card-header">
+                    <div class="performance-icon">📚</div>
+                    <span class="performance-tag">Course Report</span>
+                </div>
+
+                <h3>{{ course.course_name }}</h3>
+
+                <div class="performance-score">
+                    <strong>{{ course.percentage }}%</strong>
+                    <span>Overall Score</span>
+                </div>
+
+                <div class="performance-progress">
+                    <div class="performance-progress-fill"
+                         style="width: {{ course.percentage }}%;">
+                    </div>
+                </div>
+
+                <div class="performance-details">
+
+                    <div class="performance-detail-item">
+                        <span>Total Marks</span>
+                        <strong>
+                            {{ course.total_marks }} / {{ course.maximum_marks }}
+                        </strong>
+                    </div>
+
+                    <div class="performance-detail-item">
+                        <span>Pending Evaluation</span>
+                        <strong>{{ course.pending_count }}</strong>
+                    </div>
+
+                    <div class="performance-detail-item">
+                        <span>Days Submitted</span>
+                        <strong>{{ course.submitted_days }}</strong>
+                    </div>
+
+                </div>
+
+                {% if course.pending_count > 0 %}
+                    <div class="course-result-status pending-status">
+                        ⏳ Written evaluation is pending.
+                    </div>
+                {% elif course.maximum_marks > 0 %}
+                    <div class="course-result-status evaluated-status">
+                        ✓ All submitted answers are evaluated.
+                    </div>
+                {% else %}
+                    <div class="course-result-status waiting-status">
+                        No assessment submitted yet.
+                    </div>
+                {% endif %}
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-assessments">
+                <div>📚</div>
+                <h3>No Enrolled Courses</h3>
+                <p>You are not enrolled in any courses.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- Daily Tasks -->
+    <section class="daily-assessment-list">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">DAY-WISE LEARNING</span>
+                <h2>Your Daily Tasks</h2>
+                <p>Complete your daily questions and monitor your results.</p>
+            </div>
+        </div>
+
+        {% for day in course_days %}
+
+        <div class="assessment-day-card">
+
+            <!-- Day Header -->
+            <div class="day-card-header">
+
+                <div class="day-icon">📝</div>
+
+                <div class="day-title">
+                    <span class="course-name">
+                        {{ day.course.course_name }}
+                    </span>
+                    <h3>Day {{ day.day_number }} - {{ day.title }}</h3>
+                </div>
+
+                {% if day.questions.count == 10 %}
+                    {% if day.is_submitted %}
+                        {% if day.is_completed %}
+                            <span class="day-status completed-day">Completed</span>
+                        {% elif day.pending_count > 0 %}
+                            <span class="day-status pending-day">Evaluation Pending</span>
+                        {% else %}
+                            <span class="day-status incomplete-day">Not Completed</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="day-status available-day">Available</span>
+                    {% endif %}
+                {% else %}
+                    <span class="day-status pending-day">Not Ready</span>
+                {% endif %}
+
+            </div>
+
+            <p class="day-description">{{ day.description }}</p>
+
+            <div class="question-count">
+                <span>📋</span>
+                Questions
+                <strong>{{ day.questions.count }} / 10</strong>
+            </div>
+
+            {% if day.questions.count == 10 %}
+
+                {% if day.is_submitted %}
+
+                    <!-- Results -->
+                    <div class="assessment-result">
+
+                        <h3>📊 Assessment Result</h3>
+
+                        <div class="result-grid">
+
+                            <div class="result-item">
+                                <span>Latest Attempt</span>
+                                <strong>{{ day.latest_attempt_number }}</strong>
+                            </div>
+
+                            <div class="result-item">
+                                <span>Total Attempts</span>
+                                <strong>{{ day.attempt_count }}</strong>
+                            </div>
+
+                            <div class="result-item">
+                                <span>Total Marks</span>
+                                <strong>
+                                    {{ day.total_marks }} / {{ day.maximum_marks }}
+                                </strong>
+                            </div>
+
+                            <div class="result-item">
+                                <span>Percentage</span>
+                                <strong class="result-percentage">
+                                    {{ day.percentage }}%
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="result-status-box">
+
+                            {% if day.is_completed %}
+
+                                <div class="result-success">
+                                    <strong>✓ Status: Completed</strong>
+                                    <p>You have achieved 95% or above.</p>
+                                </div>
+
+                            {% elif day.pending_count > 0 %}
+
+                                <div class="result-pending">
+                                    <strong>⏳ Status: Evaluation Pending</strong>
+                                    <p>Written answers pending: {{ day.pending_count }}</p>
+                                    <p>Your final result will be available after staff evaluation.</p>
+                                </div>
+
+                            {% else %}
+
+                                <div class="result-incomplete">
+                                    <strong>Not Completed</strong>
+                                    <p>You need at least 95% to complete this assessment day.</p>
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Retake -->
+                        <div class="retake-section">
+
+                            {% if day.can_retake %}
+
+                                <a href="{% url 'student_daily_assessment' day.id %}"
+                                   class="retake-assessment-btn">
+                                    ↻ Retake Assessment
+                                </a>
+
+                            {% elif not day.is_completed and day.pending_count > 0 %}
+
+                                <p class="retake-note">
+                                    Retake is available after evaluation is completed.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- Question-wise Results -->
+                    <div class="question-results">
+
+                        <h3>📋 Question-wise Results</h3>
+
+                        {% for answer in day.student_answers %}
+
+                            <div class="student-question-card">
+
+                                <div class="question-heading">
+                                    <h4>Question {{ forloop.counter }}</h4>
+                                    <span class="question-type">
+                                        {{ answer.question.get_question_type_display }}
+                                    </span>
+                                </div>
+
+                                <p class="question-text">
+                                    {{ answer.question.question }}
+                                </p>
+
+                                {% if answer.question.question_type == 'MCQ' %}
+
+                                    <div class="answer-details">
+                                        <p>
+                                            <strong>Your Answer:</strong>
+                                            {{ answer.selected_option }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Correct Answer:</strong>
+                                            {{ answer.question.correct_option }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Marks:</strong>
+                                            {{ answer.marks_obtained }} /
+                                            {{ answer.question.marks }}
+                                        </p>
+                                    </div>
+
+                                    {% if answer.is_correct %}
+                                        <div class="answer-correct">
+                                            ✓ Correct Answer
+                                        </div>
+                                    {% else %}
+                                        <div class="answer-wrong">
+                                            ✕ Wrong Answer
+                                        </div>
+                                    {% endif %}
+
+                                {% else %}
+
+                                    <div class="written-answer">
+                                        <strong>Your Answer:</strong>
+                                        <p>{{ answer.written_answer }}</p>
+                                    </div>
+
+                                    {% if answer.is_evaluated %}
+
+                                        <div class="answer-marks">
+                                            Marks:
+                                            <strong>
+                                                {{ answer.marks_obtained }} /
+                                                {{ answer.question.marks }}
+                                            </strong>
+                                        </div>
+
+                                    {% else %}
+
+                                        <div class="answer-pending">
+                                            ⏳ Marks: Waiting for staff evaluation
+                                        </div>
+
+                                    {% endif %}
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <!-- Start Assessment -->
+                    <div class="not-submitted-section">
+                        <div>
+                            <h3>Ready to Start?</h3>
+                            <p>Complete all 10 questions to submit your daily assessment.</p>
+                        </div>
+
+                        <a href="{% url 'student_daily_assessment' day.id %}"
+                           class="start-assessment-btn">
+                            Start Assessment →
+                        </a>
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <div class="not-ready-message">
+                    🔒 Assessment is not ready yet. Your trainer needs to add all 10 questions.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-assessments">
+            <div>📝</div>
+            <h2>No Daily Assessments Available</h2>
+            <p>Your daily assessments will appear here when they are released.</p>
+        </div>
+        {% endfor %}
+    </section>
+</section>
+{% endblock %}

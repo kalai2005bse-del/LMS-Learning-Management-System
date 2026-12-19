@@ -1,0 +1,180 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'LMSapp/custom_admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h1>MY CUSTOM ADMIN DASHBOARD</h1>
+<div class="dashboard-cards">
+    <div class="dashboard-card students">
+        <h3>Total Students</h3>
+        <h2>{{ total_students }}</h2>
+    </div>
+    <div class="dashboard-card courses">
+        <h3>Total Courses</h3>
+        <h2>{{ total_courses }}</h2>
+    </div>
+    <div class="dashboard-card enrollments">
+        <h3>Total Enrollments</h3>
+        <h2>{{ total_enrollments }}</h2>
+    </div>
+    <div class="dashboard-card staff">
+        <h3>Total Staff</h3>
+        <h2>{{ total_staff }}</h2>
+    </div>
+    <div class="dashboard-card enquiries">
+        <h3>Total Enquiries</h3>
+        <h2>{{ total_enquiries }}</h2>
+    </div>
+    <div class="dashboard-card unread">
+        <h3>Unread Enquiries</h3>
+        <h2>{{ unread_enquiries }}</h2>
+    </div>
+
+    <div class="dashboard-card payments">
+        <h3>Total Demo Payments</h3>
+        <h2>{{ total_payments }}</h2>
+    </div>
+
+    <div class="dashboard-card successful">
+        <h3>Successful Payments</h3>
+        <h2>{{ successful_payments }}</h2>
+    </div>
+
+    <div class="dashboard-card revenue">
+        <h3>Total Demo Amount</h3>
+        <h2>₹{{ total_demo_amount|default:"0.00" }}</h2>
+    </div>
+
+
+</div>
+<section class="admin-completion-section">
+
+    <h2>🎓 Staff Confirmed Course Completions</h2>
+
+    <p>
+        Students verified by staff and waiting for Admin review.
+    </p>
+
+    <table class="enquiry-table">
+
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Course</th>
+                <th>Verified By</th>
+                <th>Verified Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for completion in staff_confirmed_completions %}
+
+                <tr>
+
+                    <td>
+                        {{ completion.enrollment.student.username }}
+                    </td>
+
+                    <td>
+                        {{ completion.enrollment.course.course_name }}
+                    </td>
+
+                    <td>
+                        {% if completion.reviewed_by %}
+                            {{ completion.reviewed_by.username }}
+                        {% else %}
+                            Not Available
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if completion.reviewed_at %}
+                            {{ completion.reviewed_at|date:"d-m-Y" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="status-active">
+                            {{ completion.get_status_display }}
+                        </span>
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="5">
+                        No staff-confirmed course completions yet.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- RECENT STUDENT ENQUIRIES -->
+<h2>Recent Student Enquiries</h2>
+
+<table class="enquiry-table">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for enquiry in recent_enquiries %}
+
+            <tr>
+                <td>{{ enquiry.name }}</td>
+                <td>{{ enquiry.email }}</td>
+                <td>{{ enquiry.subject }}</td>
+                <td>{{ enquiry.created_at|date:"d-m-Y" }}</td>
+
+                <td>
+                    {% if enquiry.is_read %}
+                        Read
+                    {% else %}
+                        Unread
+                    {% endif %}
+                </td>
+            </tr>
+
+        {% empty %}
+
+            <tr>
+                <td colspan="5">No enquiries received yet.</td>
+            </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+<div class="view-enquiries">
+    <a href="{% url 'admin:LMSapp_contactmessage_changelist' %}">
+        View All Enquiries →
+    </a>
+</div>
+{{ block.super }}
+{% endblock %}

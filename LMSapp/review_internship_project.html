@@ -1,0 +1,113 @@
+{% extends 'LMSapp/base.html' %}
+
+{% block title %}Review Internship Project{% endblock %}
+{% block content %}
+<div class="project-review-container">
+
+    <div class="project-review-header">
+        <h2>Review Student Project</h2>
+        <p>Evaluate the student's internship project submission.</p>
+    </div>
+    <div class="review-details-card">
+
+        <h3>{{ submission.project.title }}</h3>
+
+        <p>
+            <strong>Student:</strong>
+            {{ submission.student.username }}
+        </p>
+
+        <p>
+            <strong>Internship:</strong>
+            {{ submission.project.batch.internship.title }}
+        </p>
+
+        <p>
+            <strong>Batch:</strong>
+            Week {{ submission.project.batch.batch_number }}
+        </p>
+
+        <p>
+            <strong>Submitted Date:</strong>
+            {{ submission.submitted_at|date:"d-m-Y H:i" }}
+        </p>
+
+        <hr>
+
+        <h4>Student Project</h4>
+
+        {% if submission.project_file %}
+            <a href="{{ submission.project_file.url }}" target="_blank">
+                Download Student ZIP
+            </a>
+        {% endif %}
+
+        {% if submission.github_url %}
+            <p>
+                <a href="{{ submission.github_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open GitHub Repository
+                </a>
+            </p>
+        {% endif %}
+
+    </div>
+
+    <div class="project-review-form-card">
+
+        <h3>Evaluation Details</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Project Marks (Out of 100)</label>
+
+            <input
+                type="number"
+                name="marks"
+                min="0"
+                max="100"
+                value="{{ submission.marks|default_if_none:'' }}"
+                required
+            >
+
+            <label>Staff Feedback</label>
+
+            <textarea
+                name="feedback"
+                rows="5"
+                placeholder="Enter your project feedback..."
+            >{{ submission.feedback }}</textarea>
+
+            <label>Submission Status</label>
+
+            <select name="status" required>
+
+                <option value="">Select Status</option>
+
+                <option value="REVIEWED"
+                    {% if submission.status == 'REVIEWED' %}selected{% endif %}>
+                    Reviewed
+                </option>
+
+                <option value="APPROVED"
+                    {% if submission.status == 'APPROVED' %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="REJECTED"
+                    {% if submission.status == 'REJECTED' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Save Project Review
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

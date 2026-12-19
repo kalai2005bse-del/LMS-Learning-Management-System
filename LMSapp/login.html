@@ -1,0 +1,69 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}Student Login{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/login.css' %}">
+{% endblock %}
+{% block content %}
+<section class="login-section">
+    <div class="login-box">
+
+        <div class="login-logo">
+            <span>🎓</span>
+        </div>
+
+        <div class="login-heading">
+            <span class="login-tag">WELCOME BACK</span>
+            <h1>Student Login</h1>
+            <p>Login to continue your learning journey.</p>
+        </div>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="login-success-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% if error %}
+            <p class="login-error-message">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="login-form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="login-form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-button">
+                Login to Account <span>→</span>
+            </button>
+
+        </form>
+        <div class="login-footer">
+            <p>Don't have an account?</p>
+            <a href="{% url 'register' %}">Create New Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

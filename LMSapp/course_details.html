@@ -1,0 +1,169 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+{% block title %}Course Details{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/course_details.css' %}">
+{% endblock %}
+{% block content %}
+<section class="course-details-page">
+    {% if messages %}
+        <div class="course-messages">
+            {% for message in messages %}
+                <p class="success-message">✓ {{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Course Hero -->
+    <div class="course-details-hero">
+        <div class="course-hero-content">
+            <span class="course-label">COURSE OVERVIEW</span>
+
+            <h1>{{ course.course_name }}</h1>
+
+            <p>{{ course.description }}</p>
+
+            <div class="course-duration">
+                <span>⏳</span>
+                <div>
+                    <small>Course Duration</small>
+                    <strong>{{ course.duration }}</strong>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="course-hero-icon">
+            🎓
+        </div>
+
+    </div>
+
+    <!-- Course Information -->
+    <div class="course-information-card">
+
+        <div class="information-heading">
+            <span>📘</span>
+            <h2>About This Course</h2>
+        </div>
+
+        <p>{{ course.description }}</p>
+
+        <div class="course-feature-grid">
+
+            <div class="feature-item">
+                <span>📚</span>
+                <h3>Learning Materials</h3>
+                <p>Access course learning resources.</p>
+            </div>
+
+            <div class="feature-item">
+                <span>📝</span>
+                <h3>Daily Assessments</h3>
+                <p>Practice and evaluate your knowledge.</p>
+            </div>
+
+            <div class="feature-item">
+                <span>🏆</span>
+                <h3>Course Completion</h3>
+                <p>Complete the course requirements.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Enrollment and Payment Section -->
+    <div class="enrollment-card">
+
+        <div class="enrollment-icon">🚀</div>
+
+        <h2>Start Your Learning Journey</h2>
+
+        <p>
+            Join this course and improve your technical skills
+            through structured learning.
+        </p>
+
+        <div class="course-price">
+
+            {% if course.course_type == 'FREE' %}
+
+                <span class="free-badge">FREE COURSE</span>
+                <h2>₹0</h2>
+
+            {% else %}
+
+                <span class="paid-badge">PAID COURSE</span>
+                <h2>₹{{ course.fee|floatformat:2 }}</h2>
+
+            {% endif %}
+
+        </div>
+
+        {% if user.is_authenticated and not user.is_staff and not user.is_superuser %}
+
+            {% if is_enrolled %}
+
+                <div class="enrolled-message">
+                    <span>✓</span>
+                    You are already enrolled in this course!
+                </div>
+
+            {% else %}
+
+                {% if course.course_type == 'FREE' %}
+
+                    <form method="POST" action="{% url 'enroll_course' course.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="enroll-btn">
+                            Enroll Now →
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <form method="POST" action="{% url 'create_payment_order' course.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="pay-now-btn">
+                            Pay Now →
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% endif %}
+
+        {% elif not user.is_authenticated %}
+
+            <p class="login-notice">
+                Please login as a student to enroll in this course.
+            </p>
+
+            <a href="{% url 'login' %}" class="login-now-btn">
+                Login Now →
+            </a>
+
+        {% else %}
+
+            <div class="staff-notice">
+                You can view course details, but enrollment is available only for students.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-section">
+
+        <a href="{% url 'courses' %}" class="back-btn">
+            ← Back to Courses
+        </a>
+    </div>
+</section>
+{% endblock %}

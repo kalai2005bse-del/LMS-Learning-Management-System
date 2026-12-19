@@ -1,0 +1,54 @@
+{% extends 'LMSapp/base.html' %}
+{% block title %}Internship Certificate{% endblock %}
+{% block content %}
+
+{% with submission=certificate.completion_request.submission %}
+<div class="certificate">
+    <h1>LMS Learning Management System</h1>
+
+    <p class="academy">LMS ACADEMY</p>
+    <hr>
+    <h2>CERTIFICATE OF INTERNSHIP</h2>
+    <p>This certificate is proudly presented to</p>
+
+    <h1 class="student-name">
+        {% if submission.student.get_full_name %}
+            {{ submission.student.get_full_name }}
+        {% else %}
+            {{ submission.student.username }}
+        {% endif %}
+    </h1>
+
+    <p>
+        For successfully completing the internship program
+    </p>
+
+    <h2>{{ submission.project.batch.internship.title }}</h2>
+
+    <p>With successful completion of the project</p>
+
+    <h3>{{ submission.project.title }}</h3>
+
+    <p>
+        Certificate Number:
+        {{ certificate.certificate_number }}
+    </p>
+
+    <p>
+        Issued Date:
+        {{ certificate.issued_at|date:"d M Y" }}
+    </p>
+    <div class="signature">
+        <hr>
+        <p>Authorized Signature</p>
+        <strong>LMS Academy</strong>
+    </div>
+
+    <button onclick="window.print()" class="print-button">
+        Print Certificate
+    </button>
+
+</div>
+
+{% endwith %}
+{% endblock %}

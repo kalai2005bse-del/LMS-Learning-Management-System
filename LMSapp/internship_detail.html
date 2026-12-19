@@ -1,0 +1,85 @@
+{% extends 'LMSapp/base.html' %}
+
+{% block title %}Internship Details{% endblock %}
+
+{% block content %}
+<div class="internship-detail-container">
+
+    <h2>{{ internship.title }}</h2>
+    <h3>{{ internship.company_name }}</h3>
+
+    <div class="internship-detail-card">
+
+        <h3>Internship Description</h3>
+        <p>{{ internship.description }}</p>
+
+        <h3>Required Skills</h3>
+        <p>{{ internship.required_skills }}</p>
+
+        <h3>Eligibility</h3>
+        <p>{{ internship.eligibility }}</p>
+
+        <h3>Duration</h3>
+        <p>{{ internship.duration }}</p>
+
+        <h3>Application Deadline</h3>
+        <p>{{ internship.application_deadline }}</p>
+
+        <h3>Available Positions</h3>
+        <p>{{ internship.available_positions }}</p>
+
+        {% if already_applied %}
+
+            <p>You have already applied for this internship.</p>
+
+            <a href="{% url 'my_internship_applications' %}">
+                View My Applications
+            </a>
+
+        {% elif internship.status == 'OPEN' %}
+
+            <a href="#apply-form" class="apply-internship-btn">
+                Apply Internship
+            </a>
+
+        {% else %}
+
+            <p>Applications are closed.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    {% if not already_applied and internship.status == 'OPEN' %}
+
+    <div class="internship-apply-card" id="apply-form">
+
+        <h2>Apply for Internship</h2>
+
+        <form method="POST"
+              action="{% url 'apply_internship' internship.id %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label for="resume">
+                Upload Resume (PDF, DOC, DOCX)
+            </label>
+
+            <input
+                type="file"
+                id="resume"
+                name="resume"
+                accept=".pdf,.doc,.docx"
+                required
+            >
+
+            <button type="submit">
+                Submit Application
+            </button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

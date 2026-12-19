@@ -1,0 +1,355 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+{% block title %}Course Learning Materials{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/course_materials.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="materials-page">
+
+    <!-- Page Header -->
+    <div class="materials-header">
+
+        <div>
+            <span class="page-label">MY LEARNING SPACE</span>
+            <h1>{{ course.course_name }}</h1>
+            <p>Learn new topics, watch lessons and complete your materials.</p>
+        </div>
+
+        <div class="materials-header-icon">
+            📚
+        </div>
+
+    </div>
+
+    <!-- Learning Progress -->
+    <div class="course-progress-card">
+
+        <div class="progress-heading">
+            <div>
+                <span class="section-label">YOUR PERFORMANCE</span>
+                <h2>Learning Progress</h2>
+            </div>
+
+            <div class="progress-percentage">
+                {{ progress_percentage }}%
+            </div>
+        </div>
+
+        <div class="progress-details">
+
+            <div>
+                <span class="progress-dot completed-dot"></span>
+                {{ completed_count }} Completed
+            </div>
+
+            <div>
+                <span class="progress-dot total-dot"></span>
+                {{ total_materials }} Total Materials
+            </div>
+
+        </div>
+
+        <div class="materials-progress-bar">
+            <div class="materials-progress-fill"
+                 style="width: {{ progress_percentage }}%;">
+            </div>
+        </div>
+
+        <p class="progress-message">
+            Keep learning! Complete all materials to finish your course.
+        </p>
+
+    </div>
+
+    <!-- Materials Heading -->
+    <div class="materials-section-heading">
+
+        <div>
+            <span class="section-label">COURSE CONTENT</span>
+            <h2>Course Materials</h2>
+        </div>
+
+        <span class="material-count">
+            {{ total_materials }} Materials
+        </span>
+
+    </div>
+
+    <!-- Materials List -->
+    <div class="materials-grid">
+        {% for material in materials %}
+        <div class="material-card">
+            <!-- Material Header -->
+            <div class="material-card-header">
+
+                <div class="material-icon">
+                    {% if material.video_file or material.video_url %}
+                        🎬
+                    {% elif material.pdf_file %}
+                        📄
+                    {% else %}
+                        📘
+                    {% endif %}
+                </div>
+                {% if material.id in completed_materials %}
+
+                    <span class="completed-badge">
+                        ✓ Completed
+                    </span>
+
+                {% else %}
+
+                    <span class="pending-badge">
+                        In Progress
+                    </span>
+
+                {% endif %}
+
+            </div>
+            <!-- Material Information -->
+            <div class="material-information">
+
+                <h3>{{ material.title }}</h3>
+
+                <p>{{ material.description }}</p>
+
+                <div class="uploaded-info">
+                    <span>👤</span>
+                    Uploaded by:
+                    <strong>{{ material.uploaded_by.username }}</strong>
+                </div>
+
+            </div>
+
+            <!-- PDF Material -->
+            {% if material.pdf_file %}
+
+                <div class="material-resource pdf-resource">
+
+                    <div>
+                        <span>📄</span>
+                        <strong>PDF Document</strong>
+                    </div>
+
+                    <a href="{{ material.pdf_file.url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View / Download PDF →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+            <!-- MP4 Video -->
+            {% if material.video_file %}
+
+                <div class="video-section">
+
+                    <h4>🎥 Video Lesson</h4>
+
+                    <video
+                        class="learning-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        data-progress-url="{% url 'save_video_progress' material.id %}">
+
+                        <source src="{{ material.video_file.url }}"
+                                type="video/mp4">
+
+                        Your browser does not support video playback.
+
+                    </video>
+
+                    <p class="video-note">
+                        Your video progress is automatically saved.
+                    </p>
+
+                </div>
+
+            {% elif material.video_url %}
+
+                <div class="material-resource video-resource">
+
+                    <div>
+                        <span>▶️</span>
+                        <strong>External Video Lesson</strong>
+                    </div>
+
+                    <a href="{{ material.video_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Watch Video →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+            <!-- Completion Status -->
+            <div class="material-completion">
+
+                {% if material.id in completed_materials %}
+
+                    <div class="completion-status">
+                        <span>✓</span>
+                        Material Completed
+                    </div>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{% url 'mark_material_completed' material.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="complete-btn">
+                            Mark as Completed ✓
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <div class="empty-materials">
+
+                <div>📚</div>
+
+                <h2>No Learning Materials Available</h2>
+
+                <p>
+                    Your trainer has not uploaded any materials for this course yet.
+                    Please check again later.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Video Progress Tracking JavaScript -->
+<script>
+
+document.querySelectorAll('.learning-video').forEach(video => {
+
+    let lastSavedTime = 0;
+
+    function saveProgress() {
+
+        if (!video.duration || !isFinite(video.duration)) {
+            return;
+        }
+
+        const currentTime = video.currentTime;
+
+        const formData = new URLSearchParams();
+
+        formData.append('current_time', currentTime);
+        formData.append('duration', video.duration);
+
+        fetch(video.dataset.progressUrl, {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+
+            body: formData,
+
+            credentials: 'same-origin'
+
+        })
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            if (data.status === 'success') {
+
+                console.log(
+                    'Video Progress:',
+                    data.percentage + '%'
+                );
+
+            } else {
+
+                console.error('Progress save failed:', data.message);
+
+            }
+
+        })
+
+        .catch(error => {
+
+            console.error('Progress save error:', error);
+
+        });
+
+    }
+
+    video.addEventListener('timeupdate', function() {
+
+        if (video.currentTime - lastSavedTime >= 5) {
+
+            saveProgress();
+
+            lastSavedTime = video.currentTime;
+
+        }
+
+    });
+
+    video.addEventListener('pause', saveProgress);
+
+    video.addEventListener('ended', saveProgress);
+
+});
+
+
+function getCookie(name) {
+
+    let cookieValue = null;
+
+    if (document.cookie && document.cookie !== '') {
+
+        const cookies = document.cookie.split(';');
+
+        for (let cookie of cookies) {
+
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + '=')) {
+
+                cookieValue = decodeURIComponent(
+                    cookie.substring(name.length + 1)
+                );
+
+                break;
+
+            }
+
+        }
+
+    }
+
+    return cookieValue;
+}
+</script>
+{% endblock %}

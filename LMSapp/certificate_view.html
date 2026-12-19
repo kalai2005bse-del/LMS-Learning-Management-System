@@ -1,0 +1,81 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}My Certificate{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'LMSapp/certificate.css' %}">
+
+<div class="certificate-page">
+
+    <div class="certificate">
+
+        
+        <div class="certificate-header">
+            🎓 LMS
+        </div>
+
+        <div class="certificate-subtitle">
+            LEARNING MANAGEMENT SYSTEM
+        </div>
+
+        <div class="certificate-line"></div>     
+        <h1 class="certificate-title">
+            Certificate of Completion
+        </h1>
+        <p class="certificate-text">
+            This certificate is proudly presented to
+        </p>
+        <div class="student-name">
+            {{ certificate.completion.enrollment.student.get_full_name|default:certificate.completion.enrollment.student.username }}
+        </div>
+        <p class="certificate-text">
+            For successfully completing the course
+        </p>
+        <div class="course-name">
+            {{certificate.completion.enrollment.course.course_name}}
+        </div>
+        <p class="certificate-text">
+            at LMS Learning Management System.
+        </p>
+        <div class="certificate-details">
+            <div class="detail-item">
+                <strong>Training Start Date</strong>
+                <br>
+                {{ certificate.training_start_date|date:"d-m-Y" }}
+            </div>
+            <div class="detail-item">
+                <strong>Training End Date</strong>
+                <br>
+                {{ certificate.training_end_date|date:"d-m-Y" }}
+            </div>
+            <div class="detail-item">
+                <strong>Issue Date</strong>
+                <br>
+                {{ certificate.issued_at|date:"d-m-Y" }}
+            </div>
+        </div>
+        <div class="signature">
+            __________________________
+            <br>
+            {{ certificate.signatory_name }}
+            <br>
+            <small>Authorized Signature</small>
+        </div>
+        <div class="certificate-id">
+            Certificate ID:
+            {{ certificate.certificate_number }}
+        </div>
+
+    </div>
+    <div class="certificate-actions">
+        <button
+            type="button"
+            class="print-btn"
+            onclick="window.print()">
+            🖨️ Print / Download Certificate
+        </button>
+    </div>
+</div>
+{% endblock %}

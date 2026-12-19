@@ -1,0 +1,80 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}Payment Receipt{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/payment_receipt.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="receipt-container">
+
+    <div class="receipt-actions">
+        <button onclick="window.print()" class="print-btn">
+            Print / Save as PDF
+        </button>
+    </div>
+
+    <div class="receipt-card">
+
+        <div class="receipt-header">
+            <h1>🎓 LMS Learning Portal</h1>
+            <p>Learning Management System</p>
+            <h2>PAYMENT RECEIPT</h2>
+        </div>
+
+        <div class="receipt-success">
+            ✓ DEMO PAYMENT SUCCESSFUL
+        </div>
+
+        <div class="receipt-details">
+
+            <h3>Student Information</h3>
+
+            <div class="detail-row">
+                <span>Student Name</span>
+                <strong>{{ payment.student.username }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Course Name</span>
+                <strong>{{ payment.course.course_name }}</strong>
+            </div>
+
+            <h3>Payment Information</h3>
+
+            <div class="detail-row">
+                <span>Receipt ID</span>
+                <strong>{{ payment.id }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Payment Method</span>
+                <strong>{{ payment.get_payment_method_display }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Payment Date</span>
+                <strong>{{ payment.created_at|date:"d-m-Y" }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Payment Status</span>
+                <strong>{{ payment.get_status_display }}</strong>
+            </div>
+
+        </div>
+
+        <div class="receipt-total">
+            <span>Total Amount</span>
+            <h2>₹{{ payment.amount }}</h2>
+        </div>
+
+        <div class="receipt-footer">
+            <h3>Thank You!</h3>
+            <p>Thank you for choosing LMS Learning Portal.</p>
+            <p>This is a computer-generated demo payment receipt.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

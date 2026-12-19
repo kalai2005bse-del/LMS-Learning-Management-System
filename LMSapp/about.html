@@ -1,0 +1,113 @@
+{% extends 'LMSapp/base.html' %}
+{% load static %}
+
+{% block title %}About Us - LMS Learning Academy{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'LMSapp/about.css' %}">
+{% endblock %}
+{% block content %}
+<section class="about-banner">
+    <div class="about-banner-content">
+        <span class="about-tag">ABOUT OUR ACADEMY</span>
+        <h1>About LMS Learning Academy</h1>
+        <p>Learn Today. Lead Tomorrow.</p>
+        <div class="about-banner-line"></div>
+    </div>
+</section>
+<section class="about-page">
+    <div class="about-intro">
+        <div class="about-intro-icon">🎓</div>
+
+        <div class="about-intro-text">
+            <span class="about-section-label">WELCOME TO LMS</span>
+            <h2>Who We Are</h2>
+
+            <p>
+                LMS Learning Academy is a learning platform focused on
+                providing quality technical education and practical
+                knowledge to students. We help learners develop their
+                technical skills and prepare for future career opportunities.
+            </p>
+        </div>
+    </div>
+    <div class="about-heading">
+        <span class="about-section-label">OUR PURPOSE</span>
+        <h2>What Makes Us Different?</h2>
+        <p>Our goal is to make technical learning simple and meaningful.</p>
+    </div>
+
+    <div class="about-cards">
+
+        <div class="about-card">
+            <div class="about-card-icon">🎯</div>
+            <h3>Our Mission</h3>
+            <p>
+                To provide quality education, practical learning
+                and technical skills that help students grow
+                confidently in their careers.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-card-icon">🚀</div>
+            <h3>Our Vision</h3>
+            <p>
+                To make technology education accessible and
+                encourage students to become skilled professionals.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-card-icon">💻</div>
+            <h3>What We Offer</h3>
+            <p>
+                Programming, Web Development, Database,
+                Data Science and other technology courses
+                with structured learning materials.
+            </p>
+        </div>
+
+    </div>
+    <div class="about-why">
+
+        <div class="about-why-content">
+            <span class="about-section-label">LEARN WITH CONFIDENCE</span>
+            <h2>Why Choose LMS Learning Academy?</h2>
+            <p>
+                We support students throughout their learning journey
+                with structured courses, useful resources and trainer guidance.
+            </p>
+        </div>
+
+        <div class="about-benefits">
+
+            <div class="about-benefit">
+                <span>✓</span>
+                <p>Easy-to-understand learning materials</p>
+            </div>
+
+            <div class="about-benefit">
+                <span>✓</span>
+                <p>Practical technology courses</p>
+            </div>
+
+            <div class="about-benefit">
+                <span>✓</span>
+                <p>Student learning progress tracking</p>
+            </div>
+
+            <div class="about-benefit">
+                <span>✓</span>
+                <p>Trainer guidance and support</p>
+            </div>
+
+            <div class="about-benefit">
+                <span>✓</span>
+                <p>Learn at your own pace</p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}
